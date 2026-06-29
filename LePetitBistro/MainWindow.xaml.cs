@@ -84,37 +84,7 @@ public partial class MainWindow : Window
 
     private List<Product> currentProducts = new();
 
-    private List<Recommendation> recommendations = new()
-    {
-        new Recommendation
-        {
-            ProductName = "Espresso",
-            RecommendedItems = new()
-            {
-                "Croissant",
-                "Pain au Chocolat"
-            }
-        },
-
-        new Recommendation
-        {
-            ProductName = "Café au Lait",
-            RecommendedItems = new()
-            {
-                "Croissant",
-                "Baguette"
-            }
-        },
-
-        new Recommendation
-        {
-            ProductName = "Cappuccino",
-            RecommendedItems = new()
-            {
-                "Brioche"
-            }
-        }
-    };
+    
 
     public MainWindow()
     {
@@ -231,7 +201,7 @@ public partial class MainWindow : Window
 
             RefreshCart();
             AnimateCartBar();
-            ShowRecommendations(product);
+            
         }
     }
 
@@ -489,26 +459,5 @@ public partial class MainWindow : Window
             animation);
     }
 
-    private void ShowRecommendations(
-        Product product)
-    {
-        var recommendation =
-            recommendations
-            .FirstOrDefault(
-                x => x.ProductName ==
-                     product.Name);
-
-        if (recommendation == null)
-            return;
-
-        string text =
-            string.Join(
-                "\n",
-                recommendation
-                .RecommendedItems);
-
-        MessageBox.Show(
-            $"Customers also ordered:\n\n{text}",
-            "Recommended Pairings");
-    }
+    
 }
